@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>PKBI Daerah Lampung - Profile (Interaktif)</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --primary: #0d2a5c;
+    --text-dark: #0d2a5c;
+    --text-light: #555;
+    --bg-light: #ffffff;
+  }
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  body {
+    font-family: "Poppins", sans-serif;
+    background-color: var(--bg-light);
+    overflow-x: hidden;
+    color: var(--text-dark);
+    line-height: 1.6;
+  }
+  /* Navbar */
+  header.nav {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    padding: 15px 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: fixed;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 0px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+  }
+  .nav-container {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    justify-content: space-between;
+  }
+  .logo {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--primary);
+  }
+  .nav-menu {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+    align-items: center;
+    overflow-x: auto;
+    max-width: 100%;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .nav-menu::-webkit-scrollbar {
+    display: none;
+  }
+  .v-menu li {
+    white-space: nowrap;
+  }
+  .nav-menu a {
+    text-decoration: none;
+    color: var(--text-dark);
+    font-weight: 500;
+    font-size: 16px;
+    padding: 8px 12px;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+    display: block;
+  }
+  .nav-menu a.active {
+    background-color: #e8ecf5;
+    color: var(--primary);
+  }
+  .nav-menu a:hover {
+    background-color: #f3f6fb;
+    color: var(--primary);
+  }
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+    padding: 5px;
+  }
+  .hamburger span {
+    width: 25px;
+    height: 3px;
+    background-color: var(--primary);
+    margin: 3 0;
+    transition: 0.3s;
+    border-radius: 2px;
+  }
+  .hamburger.active span:nth-child(1) {
+    transform: rotate(-45deg) translate(-5px, 6px);
+  }
+  .hamburger.active span:nth-child(2) {
+    opacity: 0;
+  }
+  .hamburger.active span:nth-child(3) {
+    transform: rotate(45deg) translate(-5, -6px);
+  }
+  /* Hero */
+  .hero {
+    display: flex;
+    min-height: 100vh;
+    padding-top: 70px;
+  }
+  .hero-left {
+    flex: 1;
+    padding: 80px 50px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center; /* Center horizontally */
+    animation: fadeInLeft 1s ease forwards;
+    background-color: white;
+  }
+  .hero-left h1 {
+    font-size: 34px;
+    font-weight: 700;
+    color: var(--primary);
+    line-height: 1.2;
+    text-align: center;
+    margin-bottom: 80px; /* Increased spacing after title for more gap */
+  }
+  .hero-left p {
+    margin-top: 20px;
+    max-width: 500px;
+    font-size: 16px;
+  }
+  .btn {
+    background-color: var(--primary);
+    color: white;
+    border: none;
+    padding: 18px 50px; /* Increased padding for bigger button */
+    font-size: 18px; /* Increased font size */
+    font-weight: 600;
+    border-radius: 8px; /* Slightly more rounded */
+    margin-top: 30px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(13, 42, 92, 0.3); /* Added shadow */
+  }
+  .btn:hover {
+    background-color: #0b2147;
+    transform: translateY(-2px); /* Subtle hover effect */
+    box-shadow: 0 6px 20px rgba(13, 42, 92, 0.4);
+  }
+  .socials {
+    margin-top: 20px;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .socials a {
+    text-decoration: none;
+    color: var(--primary);
+    padding: 6px 12px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .hero-right {
+    flex: 1;
+    background: url("Screenshot (311).png") center/cover no-repeat;
+    animation: fadeInRight 1s ease forwards;
+  }
+  /* Animations */
+  @keyframes fadeInLeft {
+    from {
+      opacity: 0;
+      transform: translateX(-40px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+  @keyframes fadeInRight {
+    from {
+      opacity: 0;
+      transform: translateX(40px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+  /* Sections (tetap dari index.html lama) */
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 50px 20px;
+  }
+  section {
+    margin-bottom: 50px;
+  }
+  h2.section-title {
+    color: var(--primary);
+    margin-bottom: 15px;
+  }
+  .two-col {
+    display: grid;
+    grid-template-columns: 1 340px;
+    gap: 20px;
+  }
+  .grid-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+  .program-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px 40px;
+  }
+  .program-item {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background: #fff;
+    padding: 14px;
+    border-radius: 10px;
+    border: 1px solid rgba(11,31,50,0.04);
+  }
+  .photo-placeholder {
+    width: 120px;
+    height: 120px;
+    border: 2px solid var(--primary);
+    border-radius: 10px;
+    background-color: white;
+    flex-shrink: 0;
+  }
+  @media (max-width: 768px) {
+    .photo-placeholder {
+      width: 90px;
+      height: 90px;
+    }
+  }
+  @media (max-width: 480px) {
+    .photo-placeholder {
+      width: 70px;
+      height: 70px;
+    }
+  }
+  .bordered-photo {
+    border: 2px solid var(--primary);
+    border-radius: 10px;
+    padding: 10px;
+    background-color: white;
+  }
+  .sejarah-content {
+    display: flex;
+    gap: 40px;
+    margin-bottom: 40px;
+  }
+  .sejarah-text {
+    flex: 1;
+    font-size: 15px;
+    color: var(--text-dark);
+    line-height: 1.5;
+  }
+  .sejarah-text ul {
+    margin-left: 20px;
+    list-style-type: disc;
+  }
+  footer {
+    text-align: center;
+    padding: 20px;
+    font-size: 13px;
+    color: #777;
+  }
+  /* Scroll Animations */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  
+  .fade-in-left {
+    opacity: 0;
+    transform: translateX(-30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  
+  .fade-in-left.visible {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  
+  .fade-in-right {
+    opacity: 0;
+    transform: translateX(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  
+  .fade-in-right.visible {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  
+  .fade-in-up {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  
+  .fade-in-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  
+  .fade-in-scale {
+    opacity: 0;
+    transform: scale(0.9);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  
+  .fade-in-scale.visible {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  /* Contact Section */
+  .contact-info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px 40px;
+    margin-bottom: 0px;
+    font-size: 15px;
+    color: var(--text-dark);
+    align-items: center;
+  }
+  .contact-label {
+    flex: 0 0 140px;
+    font-weight: 600;
+    text-align: left;
+    padding-right: 10px;
+    color: var(--primary);
+    white-space: nowrap;
+  }
+  .contact-value {
+    flex: 1 1 auto;
+    font-weight: 400;
+    text-align: left;
+    line-height: 1.4;
+    word-break: break-word;
+  }
+  .contact-social {
+    display: flex;
+    gap: 40px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .social-circle {
+    width: 120px;
+    height: 120px;
+    border: 2px solid var(--primary);
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: var(--primary);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+  .social-circle img {
+    width: 40px;
+    height: 40px;
+    margin-bottom: 8px;
+  }
+  .social-circle:hover {
+    background-color: var(--primary);
+    color: white;
+  }
+  @media (max-width: 600px) {
+    .contact-info {
+      grid-template-columns: 1fr;
+      text-align: center;
+    }
+    .contact-label {
+      text-align: center;
+      padding: 0;
+    }
+    .contact-value {
+      text-align: center;
+    }
+    .contact-socials {
+      gap: 20px;
+    }
+    .social-circle {
+      width: 90px;
+      height: 90px;
+      font-size: 12px;
+    }
+    .social-circle img {
+      width: 30px;
+      height: 30px;
+    }
+  }
+  /* Navbar Responsive */
+  @media (max-width: 768px) {
+    header.nav {
+      padding: 15px 20px;
+      position: fixed;
+      background: rgba(255, 255, 255, 0.98);
+    }
+    .hamburger {
+      display: flex;
+      z-index: 1001;
+    }
+    .nav-menu {
+      position: fixed;
+      left: -100%;
+      top: 70px;
+      flex-direction: column;
+      background-color: white;
+      width: 100%;
+      text-align: center;
+      transition: 0.3s;
+      box-shadow: 0 10px 27px rgba(0, 0, 0, 0.05);
+      padding: 20px 0;
+      max-height: calc(100vh - 70px);
+      overflow-y: auto;
+      gap: 0;
+    }
+    .nav-menu.active {
+      left: 0;
+    }
+    .nav-menu li {
+      margin: 0;
+      width: 100%;
+    }
+    .nav-menu a {
+      padding: 15px 20px;
+      display: block;
+      border-radius: 0;
+      border-bottom: 1px solid #f0f0f0;
+    }
+    .nav-menu a:last-child {
+      border-bottom: none;
+    }
+    .hero {
+      padding-top: 70px;
+    }
+    .hero-left {
+      padding: 100px 20px 50px;
+    }
+  }
+  @media (max-width: 480px) {
+    header.nav {
+      padding: 15px 15px;
+    }
+    .logo {
+      font-size: 18px;
+    }
+    .nav-menu {
+      top: 60px;
+      max-height: calc(100vh - 60px);
+    }
+  }
+
+  /* Counting Section Responsive */
+  @media (max-width: 768px) {
+    .counting-container {
+      grid-template-columns: 1fr !important;
+      gap: 15px;
+      padding: 20px;
+    }
+    
+    .count-item h3 {
+      font-size: 24px !important;
+    }
+    
+    .count-item p {
+      font-size: 13px !important;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .counting-container {
+      padding: 15px;
+      gap: 12px;
+    }
+    
+    .count-item h3 {
+      font-size: 22px !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-container">
+    <div class="logo">PKBI Lampung</div>
+    <nav>
+      <ul class="nav-menu">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="sejarah.html">Sejarah</a></li>
+        <li><a href="program.html">Program</a></li>
+        <li><a href="event.html">Event</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="hamburger">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section id="home" class="hero">
+  <div class="hero-left">
+    <h1>Perkumpulan Keluarga Berencana Indonesia (PKBI)</h1>
+    
+    <!-- Hotline Layanan Section -->
+    <div class="hotline-section" style="margin-bottom: 30px;">
+      <div class="hotline-shape" style="
+        background: linear-gradient(135deg, #0d2a5c, #1a478a);
+        color: white;
+        padding: 20px 35px;
+        border-radius: 15px;
+        display: inline-block;
+        box-shadow: 0 6px 20px rgba(13, 42, 92, 0.4);
+        font-weight: 600;
+        font-size: 20px;
+      ">
+        📞 Hotline Layanan
+      </div>
+    </div>
+
+    <!-- Layanan List -->
+    <div class="layanan-list" style="margin-bottom: 40px; width: 100%; max-width: 600px;">
+      <div style="
+        background: #f8f9ff;
+        padding: 25px;
+        border-radius: 12px;
+        border-left: 4px solid #0d2a5c;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+      ">
+        <h3 style="color: #0d2a5c; margin-bottom: 20px; font-size: 18px; font-weight: 600; text-align: center;">Layanan:</h3>
+        <ul style="list-style: none; padding: 0; margin: 0;">
+          <li style="padding: 12px 0; border-bottom: 1px solid #e8ecf5;">
+            <span style="color: #0d2a5c; font-weight: 500; font-size: 16px;">1. Konseling Remaja</span>
+          </li>
+          <li style="padding: 12px 0; border-bottom: 1px solid #e8ecf5;">
+            <span style="color: #0d2a5c; font-weight: 500; font-size: 16px;">2. Kesehatan Mental</span>
+          </li>
+          <li style="padding: 12px 0; border-bottom: 1px solid #e8ecf5;">
+            <span style="color: #0d2a5c; font-weight: 500; font-size: 16px;">3. Kesehatan Reproduksi</span>
+          </li>
+          <li style="padding: 12px 0;">
+            <span style="color: #0d2a5c; font-weight: 500; font-size: 16px;">4. Konsultasi Hukum</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Hubungi Kami Button and Social Links above Counting Section -->
+    <div style="display: flex; flex-direction: column; align-items: center; gap: 25px; margin-top: 40px; width: 100%;">
+      <!-- Centered Hubungi Kami Button -->
+      <button class="btn" onclick="window.open('https://wa.me/6281234567890', '_blank')">Hubungi Kami</button>
+      
+      <div class="socials" style="justify-content: center;">
+        <a href="#">@pkbilaampung</a>
+        <a href="#">@pkbilaampung</a>
+        <a href="#">@pkbilaampung</a>
+      </div>
+    </div>
+
+    <!-- Combined Counting Section - Responsive and Centered -->
+    <div class="counting-container" style="
+        background: linear-gradient(135deg, #0d2a5c, #1a478a);
+        color: white;
+        padding: 30px 20px;
+        border-radius: 20px;
+        margin: 40px auto 0 auto;
+        box-shadow: 0 15px 40px rgba(13, 42, 92, 0.4);
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+        text-align: center;
+        width: 100%;
+        max-width: 800px;
+    ">
+        <div class="count-item">
+            <h3 id="beneficiary-count" style="font-size: clamp(28px, 5vw, 36px); font-weight: 700; margin: 0 0 12px 0; color: #ffffff;">25,475+</h3>
+            <p style="margin: 0; font-size: clamp(14px, 3vw, 16px); opacity: 0.95; font-weight: 500;">Beneficiary</p>
+        </div>
+        <div class="count-item">
+            <h3 id="youth-facilitator-count" style="font-size: clamp(28px, 5vw, 36px); font-weight: 700; margin: 0 0 12px 0; color: #ffffff;">6,549+</h3>
+            <p style="margin: 0; font-size: clamp(14px, 3vw, 16px); opacity: 0.95; font-weight: 500;">Youth Facilitator</p>
+        </div>
+        <div class="count-item">
+            <h3 id="implementation-count" style="font-size: clamp(28px, 5vw, 36px); font-weight: 700; margin: 0 0 12px 0; color: #ffffff;">25+</h3>
+            <p style="margin: 0; font-size: clamp(14px, 3vw, 16px); opacity: 0.95; font-weight: 500;">Implementation</p>
+        </div>
+    </div>
+  </div>
+  <div class="hero-right"></div>
+</section>
+
+<!-- SECTIONS dari index.html lama -->
+<div class="container">
+    <section id="program">
+        <h2 class="section-title" style="text-align: center; display: flex; align-items: center; justify-content: center; gap: 20px;">
+            <span style="flex: 1; height: 2px; background-color: var(--primary);"></span>
+            <span>Program</span>
+            <span style="flex: 1; height: 2px; background-color: var(--primary);"></span>
+        </h2>
+        <div class="program-list">
+            <div class="program-item">
+                <div class="photo-placeholder bordered-photo"></div>
+                <p>Pemberdayaan Masyarakat Pusat Informasi, Konsultasi dan Layanan Remaja</p>
+            </div>
+            <div class="program-item">
+                <div class="photo-placeholder bordered-photo"></div>
+                <p>Layanan Keluarga Berencana dan Kesehatan Reproduksi</p>
+            </div>
+            <div class="program-item">
+                <div class="photo-placeholder bordered-photo"></div>
+                <p>Pencegahan IMS, HIV&AIDS dan Narkoba</p>
+            </div>
+            <div class="program-item">
+                <div class="photo-placeholder bordered-photo"></div>
+                <p>Pencegahan Kekerasan Perempuan dan Anak</p>
+            </div>
+            <div class="program-item">
+                <div class="photo-placeholder bordered-photo"></div>
+                <p>Respon Bencana</p>
+            </div>
+            <div class="program-item">
+                <div class="photo-placeholder bordered-photo"></div>
+                <p>Advokasi dan Komunikasi</p>
+            </div>
+        </div>
+    </section>
+    <section id="event">
+        <h2 class="section-title" style="text-align: center; border-bottom: 2px solid var(--primary); padding: 0 10px;">Event</h2>
+        <div class="event-grid-horizontal" style="display: flex; flex-direction: row; gap: 2rem; justify-content: center; flex-wrap: wrap;">
+            <div class="event-item-horizontal" style="background: white; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); padding: 2rem; width: 100%; max-width: 300px; text-align: center; flex: 1 1 300px;">
+                <img src="https://via.placeholder.com/150" alt="Event 1" class="event-photo-horizontal" style="border-radius: 10px; margin: 0 auto 1rem; display: block; border: 2px solid var(--primary); padding: 5px;"/>
+                <h3 style="color: var(--primary); margin-bottom: 0.5rem; font-size: 1.1rem;">Workshop Kesehatan Reproduksi</h3>
+                <p style="color: #666; line-height: 1.5; font-size: 0.9rem;">Workshop edukatif tentang kesehatan reproduksi untuk remaja dan dewasa dengan pendekatan yang informatif dan interaktif.</p>
+            </div>
+            <div class="event-item-horizontal" style="background: white; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); padding: 2rem; width: 100%; max-width: 300px; text-align: center; flex: 1 1 300px;">
+                <img src="https://via.placeholder.com/150" alt="Event 2" class="event-photo-horizontal" style="border-radius: 10px; margin: 0 auto 1rem; display: block; border: 2px solid var(--primary); padding: 5px;"/>
+                <h3 style="color: var(--primary); margin-bottom: 0.5rem; font-size: 1.1rem;">Seminar Pemberdayaan Remaja</h3>
+                <p style="color: #666; line-height: 1.5; font-size: 0.9rem;">Seminar yang fokus pada pemberdayaan remaja melalui edukasi kesehatan reproduksi dan pengambilan keputusan yang bertanggung jawab.</p>
+            </div>
+            <div class="event-item-horizontal" style="background: white; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); padding: 2rem; width: 100%; max-width: 300px; text-align: center; flex: 1 1 300px;">
+                <img src="https://via.placeholder.com/150" alt="Event 3" class="event-photo-horizontal" style="border-radius: 10px; margin: 0 auto 1rem; display: block; border: 2px solid var(--primary); padding: 5px;"/>
+                <h3 style="color: var(--primary); margin-bottom: 0.5rem; font-size: 1.1rem;">Pelatihan Konseling</h3>
+                <p style="color: #666; line-height: 1.5; font-size: 0.9rem;">Pelatihan intensif untuk konselor kesehatan reproduksi dengan pendekatan yang profesional dan berbasis bukti.</p>
+            </div>
+        </div>
+    </section>
+    <section id="contact">
+        <h2 class="section-title" style="text-align: center; display: flex; align-items: center; justify-content: center; gap: 20px;">
+            <span style="flex: 1; height: 2px; background-color: var(--primary);"></span>
+            <span>Contact</span>
+            <span style="flex: 1; height: 2px; background-color: var(--primary);"></span>
+        </h2>
+        <div class="contact-info">
+            <div class="contact-row">
+                <div class="contact-label">Alamat</div>
+                <div class="contact-value">Jalan Abdi Negara I, Gulak Galik, Teluk Betung, Bandar Lampung<br>35224</div>
+            </div>
+            <div class="contact-row">
+                <div class="contact-label">Nomor Telepon</div>
+                <div class="contact-value">0822-9966-4405</div>
+            </div>
+        </div>
+        <div class="contact-socials" style="display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;">
+            <a href="https://tiktok.com/@pkbilaampung" target="_blank" class="social-circle" style="border: none;">
+                <span>@pkbilaampung</span>
+            </a>
+            <a href="https://facebook.com/pkbilaampung" target="_blank" class="social-circle" style="border: none;">
+                <span>@pkbilaampung</span>
+            </a>
+            <a href="https://instagram.com/@pkbilaampung" target="_blank" class="social-circle" style="border: none;">
+                <span>@pkbilaampung</span>
+            </a>
+            <a href="https://twitter.com/pkbilaampung" target="_blank" class="social-circle" style="border: none;">
+                <span>@pkbilaampung</span>
+            </a>
+        </div>
+    </section>
+</div>
+
+<div id="scrollToTop" style="display: none; position: fixed; bottom: 20px; right: 20px; background: var(--primary); color: white; border: none; border-radius: 50%; width: 50px; height: 50px; cursor: pointer; box-shadow: 0 4px 15px rgba(13, 42, 92, 0.3); font-size: 18px;">
+    ↑
+</div>
+
+<footer>
+    &copy; PKBI Daerah Lampung — Profile interaktif.
+</footer>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+  // Smooth scroll & active nav
+  document.querySelectorAll("nav a").forEach((link) => {
+    link.addEventListener("click", (e) => {
+      const href = link.getAttribute("href");
+      
+      // Check if it's an external page link (not anchor link)
+      if (href.startsWith("http") || href.endsWith(".html")) {
+        // Allow default navigation for external pages
+        return;
+      }
+      
+      // Handle anchor links for smooth scrolling
+      e.preventDefault();
+      document.queryS

@@ -1,15 +1,29 @@
-// Navigation toggle for mobile
-const navToggle = document.querySelector('.nav-toggle');
-const navMenu = document.getElementById('nav-menu');
+function animateCount(elementId, start, end, duration) {
+    const element = document.getElementById(elementId);
+    let current = start;
+    const increment = Math.ceil((end - start) / (duration / 100));
 
-navToggle.addEventListener('click', () => {
-    navMenu.classList.toggle('active');
+    const interval = setInterval(() => {
+        current += increment;
+        if (current >= end) {
+            clearInterval(interval);
+            current = end; // Ensure it ends at the exact number
+        }
+        element.innerText = current.toLocaleString(); // Format with commas
+    }, 100);
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+    animateCount('beneficiary-count', 0, 25475, 1500);
+    animateCount('youth-facilitator-count', 0, 6549, 1500);
+    animateCount('implementation-count', 0, 25, 1500);
 });
 
 // Smooth scrolling for anchor links
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener('click', function (e) {
         e.preventDefault();
+        const navMenu = document.querySelector('.nav-menu');
         navMenu.classList.remove('active');
         const target = document.querySelector(this.getAttribute('href'));
         if (target) {
@@ -176,3 +190,7 @@ adminPanel.addEventListener('click', (e) => {
         closeAdmin();
     }
 });
+
+// Debugging: Check if elements are available
+console.log('Hamburger:', document.querySelector('.hamburger'));
+console.log('Nav Menu:', document.querySelector('.nav-menu'));

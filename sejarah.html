@@ -141,12 +141,142 @@
     padding: 10px;
     background-color: white;
   }
+  
+  /* Two column layout for visi-misi */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+  }
+  
+  .card-item {
+    background: #fff;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+  }
+  
+  .card-item h2 {
+    color: var(--primary);
+    margin-bottom: 20px;
+    font-size: 24px;
+  }
+  
+  .card-item p {
+    color: var(--text-dark);
+    line-height: 1.6;
+    margin-top: 15px;
+  }
+  
+  .card-item ul {
+    margin-left: 20px;
+    list-style-type: disc;
+    color: var(--text-dark);
+    line-height: 1.6;
+  }
+  
+  .card-item li {
+    margin-bottom: 8px;
+  }
   footer {
     text-align: center;
     padding: 20px;
     font-size: 13px;
     color: #777;
   }
+  /* Scroll Animations */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  
+  .fade-in-left {
+    opacity: 0;
+    transform: translateX(-30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  
+  .fade-in-left.visible {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  
+  .fade-in-right {
+    opacity: 0;
+    transform: translateX(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  
+  .fade-in-right.visible {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  
+  .fade-in-up {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  
+  .fade-in-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  
+  .fade-in-scale {
+    opacity: 0;
+    transform: scale(0.9);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  
+  .fade-in-scale.visible {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  .section-title {
+      display: block; /* Ensure it is displayed */
+      font-size: 24px; /* Adjust size if necessary */
+      color: var(--primary); /* Ensure it uses the primary color */
+  }
+  
+  /* Centered title with horizontal lines */
+  .centered-title {
+    text-align: center;
+    position: relative;
+    margin: 40px 0;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .centered-title::before,
+  .centered-title::after {
+    content: "";
+    flex: 1;
+    height: 2px;
+    background-color: var(--primary);
+    margin: 0 20px;
+  }
+  
+  /* Center section content */
+  .centered-section {
+    text-align: center;
+  }
+  
+  .centered-section .sejarah-content {
+    justify-content: center;
+  }
+  
   /* Responsive */
   @media (max-width: 768px) {
     header.nav {
@@ -231,31 +361,165 @@
 
 <div class="container" style="margin-top: 100px;">
   <section id="sejarah">
-    <h2 class="section-title">Sejarah PKBI Lampung</h2>
+    <h2 class="centered-title">Sejarah</h2>
     <div class="sejarah-content">
       <div class="sejarah-text">
-        <p>PKBI Daerah Lampung didirikan pada tahun 1973 sebagai bagian dari PKBI Nasional yang berdiri sejak tahun 1957.</p>
-        <h3>Tonggak Sejarah</h3>
+        <p>
+          Dilatarbelakangi oleh keprihatinan para pendiri PKBI (sekelompok tokoh
+          masyarakat, ahli sosial, ahli hukum, dan ahli kesehatan) terhadap
+          berbagai masalah kependudukan dan tingginya angka kematian ibu di
+          Indonesia.
+        </p>
         <ul>
-          <li>1973 - Pendirian PKBI Daerah Lampung</li>
-          <li>1980 - Pengembangan program KB di wilayah Lampung</li>
-          <li>1990 - Perluasan layanan kesehatan reproduksi</li>
-          <li>2000 - Program pemberdayaan remaja</li>
-          <li>2010 - Pengembangan layanan komprehensif</li>
-          <li>2020 - Transformasi digital dan inovasi program</li>
+          <li>
+            Pada awal 1950, dr Soeharto – dokter pribadi Presiden Soekarno –
+            mulai memikirkan beberapa kemungkinan untuk mendirikan sebuah
+            organisasi keluarga berencana.
+          </li>
+          <li>
+            Pada era 1950-an gagasan tentang KB menghadapi tantangan berat.
+          </li>
+          <li>
+            Sebagian besar masyarakat dan akademisi cenderung melihat KB sebagai
+            upaya pembatasan kehamilan semata, yang pada masa itu dinilai sebagai
+            suatu hal yang dianggap sebagai bentuk perampasan kemerdekaan yang
+            baru saja dinikmati oleh bangsa Indonesia.
+          </li>
         </ul>
+        <p>
+          Pemerintah juga belum menyadari manfaat KB bagi peningkatan kualitas
+          bangsa.
+        </p>
       </div>
-      <div class="sejarah-photo">
-        <div class="bordered-photo" style="width: 300px; height: 200px; display: flex; align-items: center; justify-content: center; color: var(--primary); font-weight: bold;">
-          Sejarah PKBI Lampung
-        </div>
+      <div class="sejarah-text">
+        <p>
+          Dilatarbelakangi oleh keprihatinan para pendiri PKBI (sekelompok tokoh
+          masyarakat, ahli sosial, ahli hukum, dan ahli kesehatan) terhadap
+          berbagai masalah kependudukan dan tingginya angka kematian ibu di
+          Indonesia.
+        </p>
+        <ul>
+          <li>
+            Pada awal 1950 dr Soeharto, dokter pribadi Presiden Soekarno mulai
+            memikirkan beberapa kemungkinan untuk mendirikan sebuah organisasi
+            keluarga berencana.
+          </li>
+          <li>
+            Pada era 1950-an gagasan tentang KB menghadapi tantangan berat.
+          </li>
+          <li>
+            Sebagian besar masyarakat dan akademisi cenderung melihat KB sebagai
+            upaya pembatasan kehamilan semata, yang pada masa itu dinilai sebagai
+            suatu hal yang dianggap sebagai bentuk perampasan kemerdekaan yang
+            baru saja dinikmati oleh bangsa Indonesia.
+          </li>
+        </ul>
+        <p>
+          Pemerintah juga belum menyadari manfaat KB bagi peningkatan kualitas
+          bangsa.
+        </p>
+      </div>
+</div>
+</section>
+<section id="visi-misi">
+    <div class="two-col">
+      <div class="card-item">
+        <h2>Visi</h2>
+<img src="https://via.placeholder.com/150" alt="Visi" class="bordered-photo" />
+        <p>Menghargai harkat dan martabat manusia dengan tidak  membedakan jenis kelamin, orientasi seks, jender, status  perkawinan, orang dengan HIV & AIDS, orang dengan  kemampuan berbeda (diffable), agama, ras, etnisitas,  aliran politik, status sosial dan ekonomi.
+Menjunjung tinggi nilai-nilai demokrasi, non-diskriminasi,  kesetaraan dan keadilan jender, keadilan sosial, otonomi  pribadi, kebebasan berpikir, berpendapat, berekspresi,  dan berserikat.
+Menjunjung tinggi dan mengarusutamakanHak Kesehatan  Seksual Reproduksi (HKSR) di segala situasi dan  kesempatan.
+Berpegang teguh pada kerelawanan, kepeloporan,  profesionalisme, amanah, tranparansi, kemandirian,  keberlanjutan, dan berkeadilan.
+</p>
+      </div>
+      <div class="card-item">
+        <h2>Misi</h2>
+<img src="https://via.placeholder.com/150" alt="Misi" class="bordered-photo" />
+        <ul>
+          <li>Memberdayakan masyarakat untuk mewujudkan keluarga yang bertanggung jawab.</li>
+          <li>Membangun gerakan remaja yang inklusif.</li>
+          <li>Memberikan Pelayanan Kesehatan Seksual Dan Reproduksi Secara Komprehensif, Profesional Dan Inklusif.</li>
+          <li>Mempengaruhi Dan Menguatkan Para Pengambil Kebijakan Untuk Menghormati, Melindungi, Dan Memenuhi HKSR.</li>
+          <li>Mengembangkan Organisasi yang professional untuk mencapai kemandirian dan keberlanjutan.</li>
+        </ul>
       </div>
     </div>
   </section>
-</div>
+<section id="pengurus">
+  <h2 class="centered-title">Pengurus PKBI</h2>
+  <div class="two-col">
+    <div class="card-item bordered-photo">
+<img src="https://via.placeholder.com/150" alt="DR. Ichsan Malik, M.Si" />
+      <p>DR. Ichsan Malik, M.Si<br>Ketua</p>
+    </div>
+    <div class="card-item bordered-photo">
+<img src="https://via.placeholder.com/150" alt="DR. Tb. Rahmat Sentik, SoA.MARS" />
+      <p>DR. Tb. Rahmat Sentik, SoA.MARS<br>Wakil Ketua I</p>
+    </div>
+    <div class="card-item bordered-photo">
+<img src="https://via.placeholder.com/150" alt="Dr. Ary Soeharianto, M.Si" />
+      <p>Dr. Ary Soeharianto, M.Si<br>Wakil Ketua III</p>
+    </div>
+    <div class="card-item bordered-photo">
+<img src="https://via.placeholder.com/150" alt="Dr. Lonny Layadi" />
+      <p>Dr. Lonny Layadi<br>Wakil Ketua IV</p>
+    </div>
+    <div class="card-item bordered-photo">
+<img src="https://via.placeholder.com/150" alt="Muhammad Adul Ali Lubis" />
+      <p>Muhammad Adul Ali Lubis<br>Wakil Ketua V</p>
+    </div>
+    <div class="card-item bordered-photo">
+<img src="https://via.placeholder.com/150" alt="Dra. J. R Marietta, M.FS.I" />
+      <p>Dra. J. R Marietta, M.FS.I<br>Sekretaris</p>
+    </div>
+    <div class="card-item bordered-photo">
+<img src="https://via.placeholder.com/150" alt="Magdalena Nudya" />
+      <p>Magdalena Nudya<br>Sekretaris</p>
+    </div>
+  </div>
+</section>
+
+<section id="executive">
+  <h2 class="centered-title">Executive</h2>
+  <div class="two-col">
+    <div class="card-item bordered-photo">
+      <img src="https://via.placeholder.com/150" alt="Executive 1" />
+      <p>Executive 1<br>Position</p>
+    </div>
+    <div class="card-item bordered-photo">
+      <img src="https://via.placeholder.com/150" alt="Executive 2" />
+      <p>Executive 2<br>Position</p>
+    </div>
+    <div class="card-item bordered-photo">
+      <img src="https://via.placeholder.com/150" alt="Executive 3" />
+      <p>Executive 3<br>Position</p>
+    </div>
+    <div class="card-item bordered-photo">
+      <img src="https://via.placeholder.com/150" alt="Executive 4" />
+      <p>Executive 4<br>Position</p>
+    </div>
+  </div>
+</section>
 
 <footer>
   &copy; PKBI Daerah Lampung — Profile interaktif.
+<footer>
+  <div class="footer-links">
+    <h3>Quick Links</h3>
+    <ul>
+      <li><a href="index.html">About Us</a></li>
+      <li><a href="program.html">Program</a></li>
+      <li><a href="media.html">Media</a></li>
+      <li><a href="partnership.html">Partnership</a></li>
+      <li><a href="contact.html">Contact Us</a></li>
+    </ul>
+  </div>
+  <div class="contact-info">
+    <h3>Contact Info</h3>
+    <p>Jl. Imogiri Timur. No. KM 7, RW.RT 05, Grojogan, Wirokerten, Kec. Banguntapan, Kabupaten Bantul, Daerah Istimewa Yogyakarta 55194</p>
+    <p>Email: <a href="mailto:official@riseindo.org">official@riseindo.org</a></p>
+  </div>
+  <p>&copy; PKBI Daerah Lampung — Profile interaktif.</p>
 </footer>
 
 <script>

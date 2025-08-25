@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PKBI Lampung</title>
+    <link rel="stylesheet" href="css.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo">
+            <img src="logo.png" alt="PKBI Lampung">
+        </div>
+        <div class="nav-links">
+            <a href="#home">Beranda</a>
+            <a href="#about">Tentang Kami</a>
+            <a href="#services">Layanan</a>
+            <a href="#news">Berita</a>
+            <a href="#contact">Kontak</a>
+        </div>
+        <div class="burger">
+            <div class="line1"></div>
+            <div class="line2"></div>
+            <div class="line3"></div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content" data-aos="fade-up">
+            <h1>Selamat Datang di PKBI Lampung</h1>
+            <p>Melayani dengan Hati untuk Kesehatan Reproduksi yang Lebih Baik</p>
+            <a href="#contact" class="cta-button">Hubungi Kami</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <h2 data-aos="fade-up">Tentang Kami</h2>
+            <div class="about-content">
+                <div class="about-text" data-aos="fade-right">
+                    <p>PKBI Lampung adalah organisasi nirlaba yang bergerak dalam bidang kesehatan reproduksi dan keluarga berencana.</p>
+                </div>
+                <div class="about-image" data-aos="fade-left">
+                    <img src="about-image.jpg" alt="About PKBI">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <div class="container">
+            <h2 data-aos="fade-up">Layanan Kami</h2>
+            <div class="services-grid">
+                <div class="service-card" data-aos="zoom-in">
+                    <i class="fas fa-heartbeat"></i>
+                    <h3>Kesehatan Reproduksi</h3>
+                    <p>Layanan konsultasi dan pemeriksaan kesehatan reproduksi</p>
+                </div>
+                <div class="service-card" data-aos="zoom-in">
+                    <i class="fas fa-users"></i>
+                    <h3>Keluarga Berencana</h3>
+                    <p>Informasi dan layanan keluarga berencana</p>
+                </div>
+                <div class="service-card" data-aos="zoom-in">
+                    <i class="fas fa-hands-helping"></i>
+                    <h3>Konseling</h3>
+                    <p>Layanan konseling kesehatan dan keluarga</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- News Section -->
+    <section id="news" class="news">
+        <div class="container">
+            <h2 data-aos="fade-up">Berita Terkini</h2>
+            <div class="news-grid">
+                <!-- News cards will be dynamically populated via JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 data-aos="fade-up">Hubungi Kami</h2>
+            <div class="contact-content">
+                <div class="contact-form" data-aos="fade-right">
+                    <form id="contactForm">
+                        <input type="text" placeholder="Nama" required>
+                        <input type="email" placeholder="Email" required>
+                        <textarea placeholder="Pesan" required></textarea>
+                        <button type="submit">Kirim Pesan</button>
+                    </form>
+                </div>
+                <div class="contact-info" data-aos="fade-left">
+                    <div class="info-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <p>Jl. Example No. 123, Bandar Lampung</p>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-phone"></i>
+                        <p>+62 123 4567 890</p>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-envelope"></i>
+                        <p>info@pkbilampung.org</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <img src="logo.png" alt="PKBI Lampung">
+                </div>
+                <div class="footer-links">
+                    <h4>Link Cepat</h4>
+                    <a href="#home">Beranda</a>
+                    <a href="#about">Tentang Kami</a>
+                    <a href="#services">Layanan</a>
+                    <a href="#news">Berita</a>
+                </div>
+                <div class="footer-social">
+                    <h4>Ikuti Kami</h4>
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 PKBI Lampung. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

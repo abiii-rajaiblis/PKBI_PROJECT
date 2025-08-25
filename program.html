@@ -201,6 +201,107 @@
       max-height: calc(100vh - 60px);
     }
   }
+
+  /* Popup Modal Styles */
+  .popup-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+  }
+
+  .popup-overlay.active {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .popup-modal {
+    background: white;
+    border-radius: 15px;
+    padding: 2.5rem;
+    max-width: 600px;
+    width: 90%;
+    max-height: 80vh;
+    overflow-y: auto;
+    position: relative;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    transform: translateY(-50px);
+    transition: transform 0.3s ease;
+  }
+
+  .popup-overlay.active .popup-modal {
+    transform: translateY(0);
+  }
+
+  .popup-close {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: var(--text-light);
+    transition: color 0.3s ease;
+  }
+
+  .popup-close:hover {
+    color: var(--primary);
+  }
+
+  .popup-title {
+    color: var(--primary);
+    margin-bottom: 1rem;
+    font-size: 1.5rem;
+  }
+
+  .popup-content {
+    line-height: 1.8;
+    color: var(--text-light);
+  }
+
+  .popup-content p {
+    margin-bottom: 1rem;
+  }
+
+  .btn-detail {
+    display: inline-block;
+    background-color: var(--primary);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    margin-top: 1rem;
+    transition: all 0.3s ease;
+    cursor: pointer;
+  }
+
+  .btn-detail:hover {
+    background-color: #0a1f42;
+    transform: translateY(-2px);
+  }
+
+  /* Responsive popup */
+  @media (max-width: 768px) {
+    .popup-modal {
+      padding: 2rem 1.5rem;
+      width: 95%;
+    }
+    
+    .popup-title {
+      font-size: 1.3rem;
+    }
+  }
 </style>
 </head>
 <body>
@@ -297,6 +398,15 @@
   &copy; PKBI Daerah Lampung — Profile interaktif.
 </footer>
 
+<!-- Popup Modal Structure -->
+<div class="popup-overlay" id="programPopup">
+  <div class="popup-modal">
+    <button class="popup-close" onclick="closePopup()">×</button>
+    <h2 class="popup-title" id="popupTitle"></h2>
+    <div class="popup-content" id="popupContent"></div>
+  </div>
+</div>
+
 <script>
   // Smooth scroll & active nav
   document.querySelectorAll("nav a").forEach((link) => {
@@ -353,6 +463,145 @@
     } else {
       navbar.style.background = "rgba(255, 255, 255, 0.95)";
       navbar.style.boxShadow = "0 2px 10px rgba(0, 0, 0, 0.1)";
+    }
+  });
+
+  // Popup functionality
+  const programData = {
+    1: {
+      title: "Pemberdayaan Masyarakat",
+      content: `
+        <p><strong>Pusat Informasi, Konsultasi dan Layanan Remaja (PIK-R)</strong></p>
+        <p>Program ini bertujuan untuk memberdayakan remaja melalui penyediaan informasi yang akurat tentang kesehatan reproduksi, konseling psikososial, dan layanan yang ramah remaja.</p>
+        <p><strong>Kegiatan Utama:</strong></p>
+        <ul>
+          <li>Konseling kesehatan reproduksi remaja</li>
+          <li>Pendidikan seksualitas komprehensif</li>
+          <li>Pengembangan life skills</li>
+          <li>Kegiatan peer education</li>
+          <li>Layanan konseling psikososial</li>
+        </ul>
+        <p><strong>Sasaran:</strong> Remaja usia 10-24 tahun</p>
+      `
+    },
+    2: {
+      title: "Layanan Keluarga Berencana",
+      content: `
+        <p><strong>Kesehatan Reproduksi dan KB Komprehensif</strong></p>
+        <p>Program ini menyediakan layanan keluarga berencana yang komprehensif dan berkualitas untuk pasangan usia subur.</p>
+        <p><strong>Layanan yang Tersedia:</strong></p>
+        <ul>
+          <li>Konseling KB pra-nikah dan pasca-nikah</li>
+          <li>Penyediaan alat kontrasepsi modern</li>
+          <li>Pemantauan kesehatan reproduksi</li>
+          <li>Konseling kesuburan</li>
+          <li>Pendidikan kesehatan reproduksi</li>
+        </ul>
+        <p><strong>Sasaran:</strong> Pasangan usia subur dan calon pengantin</p>
+      `
+    },
+    3: {
+      title: "Pencegahan IMS & HIV/AIDS",
+      content: `
+        <p><strong>Edukasi dan Pencegahan Penyakit Menular Seksual</strong></p>
+        <p>Program pencegahan dan penanggulangan Infeksi Menular Seksual (IMS) serta HIV/AIDS melalui pendekatan komprehensif.</p>
+        <p><strong>Strategi Program:</strong></p>
+        <ul>
+          <li>Edukasi pencegahan IMS dan HIV/AIDS</li>
+          <li>Konseling dan testing sukarela</li>
+          <li>Dukungan untuk ODHA (Orang Dengan HIV/AIDS)</li>
+          <li>Advokasi pengurangan stigma dan diskriminasi</li>
+          <li>Kerjasama dengan layanan kesehatan</li>
+        </ul>
+        <p><strong>Sasaran:</strong> Masyarakat umum dan populasi kunci</p>
+      `
+    },
+    4: {
+      title: "Pencegahan Kekerasan",
+      content: `
+        <p><strong>Perempuan dan Anak serta Penegakan HAM</strong></p>
+        <p>Program perlindungan dan pencegahan kekerasan berbasis gender, khususnya terhadap perempuan dan anak.</p>
+        <p><strong>Layanan yang Disediakan:</strong></p>
+        <ul>
+          <li>Konseling korban kekerasan</li>
+          <li>Pendidikan hak asasi manusia</li>
+          <li>Advokasi kebijakan perlindungan</li>
+          <li>Pendampingan hukum</li>
+          <li>Rehabilitasi psikososial</li>
+        </ul>
+        <p><strong>Sasaran:</strong> Perempuan, anak, dan kelompok rentan</p>
+      `
+    },
+    5: {
+      title: "Respon Bencana",
+      content: `
+        <p><strong>Penanganan Krisis dan Bantuan Darurat</strong></p>
+        <p>Program tanggap darurat dan pemulihan pasca bencana dengan fokus pada kesehatan reproduksi dan perlindungan kelompok rentan.</p>
+        <p><strong>Intervensi Utama:</strong></p>
+        <ul>
+          <li>Bantuan kesehatan reproduksi darurat</li>
+          <li>Perlindungan dari kekerasan berbasis gender</li>
+          <li>Dukungan psikososial</li>
+          <li>Distribusi kit kesehatan reproduksi</li>
+          <li>Koordinasi dengan lembaga kemanusiaan</li>
+        </ul>
+        <p><strong>Sasaran:</strong> Korban bencana dan pengungsi</p>
+      `
+    },
+    6: {
+      title: "Advokasi dan Komunikasi",
+      content: `
+        <p><strong>Kampanye dan Kebijakan Kesehatan Reproduksi</strong></p>
+        <p>Program advokasi kebijakan dan komunikasi untuk mendorong lingkungan yang mendukung kesehatan reproduksi.</p>
+        <p><strong>Kegiatan Strategis:</strong></p>
+        <ul>
+          <li>Advokasi kebijakan kesehatan reproduksi</li>
+          <li>Kampanye kesadaran publik</li>
+          <li>Pengembangan materi edukasi</li>
+          <li>Kerjasama dengan media</li>
+          <li>Penguatan kapasitas stakeholder</li>
+        </ul>
+        <p><strong>Sasaran:</strong> Pembuat kebijakan, media, dan masyarakat umum</p>
+      `
+    }
+  };
+
+  // Function to open popup
+  function openPopup(programId) {
+    const program = programData[programId];
+    if (program) {
+      document.getElementById('popupTitle').textContent = program.title;
+      document.getElementById('popupContent').innerHTML = program.content;
+      document.getElementById('programPopup').classList.add('active');
+      document.body.style.overflow = 'hidden'; // Prevent background scrolling
+    }
+  }
+
+  // Function to close popup
+  function closePopup() {
+    document.getElementById('programPopup').classList.remove('active');
+    document.body.style.overflow = ''; // Re-enable scrolling
+  }
+
+  // Add event listeners to "Selengkapnya" buttons
+  document.querySelectorAll('.btn-detail').forEach((btn, index) => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      openPopup(index + 1);
+    });
+  });
+
+  // Close popup when clicking outside content
+  document.getElementById('programPopup').addEventListener('click', (e) => {
+    if (e.target === document.getElementById('programPopup')) {
+      closePopup();
+    }
+  });
+
+  // Close popup with Escape key
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      closePopup();
     }
   });
 </script>

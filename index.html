@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+     <!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="UTF-8" />
@@ -36,13 +36,13 @@
     position: fixed;
     top: 0;
     z-index: 1000;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 2px 0px rgba(0, 0, 0, 0.1);
     transition: all 0.3s ease;
   }
   .nav-container {
     display: flex;
     align-items: center;
-    width: 100%;
+   width: 100%;
     justify-content: space-between;
   }
   .logo {
@@ -63,7 +63,7 @@
   .nav-menu::-webkit-scrollbar {
     display: none;
   }
-  .nav-menu li {
+  .v-menu li {
     white-space: nowrap;
   }
   .nav-menu a {
@@ -94,7 +94,7 @@
     width: 25px;
     height: 3px;
     background-color: var(--primary);
-    margin: 3px 0;
+    margin: 3 0;
     transition: 0.3s;
     border-radius: 2px;
   }
@@ -105,7 +105,7 @@
     opacity: 0;
   }
   .hamburger.active span:nth-child(3) {
-    transform: rotate(45deg) translate(-5px, -6px);
+    transform: rotate(45deg) translate(-5, -6px);
   }
   /* Hero */
   .hero {
@@ -119,6 +119,7 @@
     display: flex;
     flex-direction: column;
     justify-content: center;
+    align-items: center; /* Center horizontally */
     animation: fadeInLeft 1s ease forwards;
     background-color: white;
   }
@@ -184,7 +185,7 @@
       opacity: 0;
       transform: translateX(40px);
     }
-    to {
+  to {
       opacity: 1;
       transform: translateX(0);
     }
@@ -204,7 +205,7 @@
   }
   .two-col {
     display: grid;
-    grid-template-columns: 1fr 340px;
+    grid-template-columns: 1 340px;
     gap: 20px;
   }
     .grid-cards {
@@ -261,7 +262,7 @@
     flex: 1;
     font-size: 15px;
     color: var(--text-dark);
-    line-height: 1.5;
+  line-height: 1.5;
   }
   .sejarah-text ul {
     margin-left: 20px;
@@ -273,12 +274,68 @@
     font-size: 13px;
     color: #777;
   }
+  /* Scroll Animations */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  
+    .fade-in-left {
+    opacity: 0;
+    transform: translateX(-30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+  
+    .fade-in-left.visible {
+    opacity: 1;
+    transform: translateX(0);
+    }
+  
+  .fade-in-right {
+    opacity: 0;
+    transform: translateX(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  
+  .fade-in-right.visible {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  
+  .fade-in-up {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  
+  .fade-in-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  
+  .fade-in-scale {
+    opacity: 0;
+    transform: scale(0.9);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  
+  .fade-in-scale.visible {
+    opacity: 1;
+    transform: scale(1);
+  }
+
   /* Contact Section */
   .contact-info {
     display: flex;
     flex-wrap: wrap;
     gap: 20px 40px;
-    margin-bottom: 40px;
+    margin-bottom: 0px;
     font-size: 15px;
     color: var(--text-dark);
     align-items: center;
@@ -298,7 +355,7 @@
     line-height: 1.4;
     word-break: break-word;
   }
-  .contact-socials {
+  .contact-social {
     display: flex;
     gap: 40px;
     justify-content: center;
@@ -414,6 +471,34 @@
       max-height: calc(100vh - 60px);
     }
   }
+
+  /* Counting Section Responsive */
+  @media (max-width: 768px) {
+    .counting-container {
+      grid-template-columns: 1fr;
+      gap: 15px;
+      padding: 20px;
+    }
+    
+    .count-item h3 {
+      font-size: 24px !important;
+    }
+    
+    .count-item p {
+      font-size: 13px !important;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .counting-container {
+      padding: 15px;
+      gap: 12px;
+    }
+    
+    .count-item h3 {
+      font-size: 22px !important;
+    }
+  }
 </style>
 </head>
 <body>
@@ -442,15 +527,91 @@
 <section id="home" class="hero">
   <div class="hero-left">
     <h1>Perkumpulan Keluarga Berencana Indonesia (PKBI)</h1>
-    <p>
-      Adalah LSM yang berdiri tahun 1957 di Jakarta dan PKBI Daerah Lampung
-      merupakan bagian dari PKBI yang berdiri dari Tahun 1973.
-    </p>
-    <button class="btn">Hubungi Kami</button>
-    <div class="socials">
-      <a href="#">@pkbilaampung</a>
-      <a href="#">@pkbilaampung</a>
-      <a href="#">@pkbilaampung</a>
+    
+    <!-- Hotline Layanan Section -->
+    <div class="hotline-section" style="margin-top: 40px; margin-bottom: 25px;">
+      <div class="hotline-shape" style="
+        background: linear-gradient(135deg, #0d2a5c, #1a478a);
+        color: white;
+        padding: 15px 25px;
+        border-radius: 12px;
+        display: inline-block;
+        box-shadow: 0 4px 15px rgba(13, 42, 92, 0.3);
+        font-weight: 600;
+        font-size: 18px;
+      ">
+        📞 Hotline Layanan
+      </div>
+    </div>
+
+    <!-- Layanan List -->
+    <div class="layanan-list" style="margin-bottom: 30px;">
+      <div style="
+        background: #f8f9ff;
+        padding: 20px;
+        border-radius: 10px;
+        border-left: 4px solid #0d2a5c;
+      ">
+        <h3 style="color: #0d2a5c; margin-bottom: 15px; font-size: 16px; font-weight: 600;">Layanan:</h3>
+        <ul style="list-style: none; padding: 0; margin: 0;">
+          <li style="padding: 8px 0; border-bottom: 1px solid #e8ecf5;">
+            <span style="color: #0d2a5c; font-weight: 500;">1. Konseling Remaja</span>
+          </li>
+          <li style="padding: 8px 0; border-bottom: 1px solid #e8ecf5;">
+            <span style="color: #0d2a5c; font-weight: 500;">2. Kesehatan Mental</span>
+          </li>
+          <li style="padding: 8px 0; border-bottom: 1px solid #e8ecf5;">
+            <span style="color: #0d2a5c; font-weight: 500;">3. Kesehatan Reproduksi</span>
+          </li>
+          <li style="padding: 8px 0;">
+            <span style="color: #0d2a5c; font-weight: 500;">4. Konsultasi Hukum</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Hubungi Kami Button and Social Links above Counting Section -->
+    <div style="display: flex; flex-direction: column; align-items: center; gap: 20px; margin-top: 30px;">
+      <!-- Centered Hubungi Kami Button -->
+      <button class="btn" onclick="window.open('https://wa.me/6281234567890', '_blank')" style="
+          padding: 16px 40px;
+          font-size: 18px;
+      ">Hubungi Kami</button>
+      
+      <div class="socials" style="justify-content: center;">
+        <a href="#">@pkbilaampung</a>
+        <a href="#">@pkbilaampung</a>
+        <a href="#">@pkbilaampung</a>
+      </div>
+    </div>
+
+    <!-- Combined Counting Section - Responsive -->
+    <div class="counting-container" style="
+        background: linear-gradient(135deg, #0d2a5c, #1a478a);
+        color: white;
+        padding: 30px 20px;
+        border-radius: 20px;
+        margin-top: 30px;
+        box-shadow: 0 15px 40px rgba(13, 42, 92, 0.4);
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 20px;
+        text-align: center;
+        width: 100%;
+        max-width: 1000px;
+    ">
+        <div class="count-item">
+            <h3 id="beneficiary-count" style="font-size: clamp(24px, 5vw, 36px); font-weight: 700; margin: 0 0 12px 0;">25,475+</h3>
+            <p style="margin: 0; font-size: clamp(12px, 3vw, 16px); opacity: 0.9;">Beneficiary</p>
+        </div>
+        <div class="count-item">
+            <h3 id="youth-facilitator-count" style="font-size: clamp(24px, 5vw, 36px); font-weight: 700; margin: 0 0 12px 0;">6,549+</h3>
+            <p style="margin: 0; font-size: clamp(12px, 3vw, 16px); opacity: 0.9;">Youth Facilitator</p>
+        </div>
+        <div class="count-item">
+            <h3 id="implementation-count" style="font-size: clamp(24px, 5vw, 36px); font-weight: 700; margin: 0 0 12px 0;">25+</h3>
+            <p style="margin: 0; font-size: clamp(12px, 3vw, 16px); opacity: 0.9;">Implementation</p>
+        </div>
     </div>
   </div>
   <div class="hero-right"></div>
@@ -458,89 +619,12 @@
 
 <!-- SECTIONS dari index.html lama -->
 <div class="container">
-  <section id="sejarah">
-    <h2 class="section-title">Sejarah</h2>
-    <div class="sejarah-content">
-      <div class="sejarah-text">
-        <p>
-          Dilatarbelakangi oleh keprihatinan para pendiri PKBI (sekelompok tokoh
-          masyarakat, ahli sosial, ahli hukum, dan ahli kesehatan) terhadap
-          berbagai masalah kependudukan dan tingginya angka kematian ibu di
-          Indonesia.
-        </p>
-        <ul>
-          <li>
-            Pada awal 1950, dr Soeharto – dokter pribadi Presiden Soekarno –
-            mulai memikirkan beberapa kemungkinan untuk mendirikan sebuah
-            organisasi keluarga berencana.
-          </li>
-          <li>
-            Pada era 1950-an gagasan tentang KB menghadapi tantangan berat.
-          </li>
-          <li>
-            Sebagian besar masyarakat dan akademisi cenderung melihat KB sebagai
-            upaya pembatasan kehamilan semata, yang pada masa itu dinilai sebagai
-            suatu hal yang dianggap sebagai bentuk perampasan kemerdekaan yang
-            baru saja dinikmati oleh bangsa Indonesia.
-          </li>
-        </ul>
-        <p>
-          Pemerintah juga belum menyadari manfaat KB bagi peningkatan kualitas
-          bangsa.
-        </p>
-      </div>
-      <div class="sejarah-text">
-        <p>
-          Dilatarbelakangi oleh keprihatinan para pendiri PKBI (sekelompok tokoh
-          masyarakat, ahli sosial, ahli hukum, dan ahli kesehatan) terhadap
-          berbagai masalah kependudukan dan tingginya angka kematian ibu di
-          Indonesia.
-        </p>
-        <ul>
-          <li>
-            Pada awal 1950 dr Soeharto, dokter pribadi Presiden Soekarno mulai
-            memikirkan beberapa kemungkinan untuk mendirikan sebuah organisasi
-            keluarga berencana.
-          </li>
-          <li>
-            Pada era 1950-an gagasan tentang KB menghadapi tantangan berat.
-          </li>
-          <li>
-            Sebagian besar masyarakat dan akademisi cenderung melihat KB sebagai
-            upaya pembatasan kehamilan semata, yang pada masa itu dinilai sebagai
-            suatu hal yang dianggap sebagai bentuk perampasan kemerdekaan yang
-            baru saja dinikmati oleh bangsa Indonesia.
-          </li>
-        </ul>
-        <p>
-          Pemerintah juga belum menyadari manfaat KB bagi peningkatan kualitas
-          bangsa.
-        </p>
-      </div>
-    </div>
-  </section>
-  <section id="visi-misi">
-    <div class="two-col">
-      <div class="card-item">
-        <h2>Visi</h2>
-        <img src="images/visi.jpg" alt="Visi" class="bordered-photo" />
-        <p>Terwujudnya keluarga dan masyarakat Indonesia yang bertanggung jawab dan inklusif</p>
-      </div>
-      <div class="card-item">
-        <h2>Misi</h2>
-        <img src="images/misi.jpg" alt="Misi" class="bordered-photo" />
-        <ul>
-          <li>Memberdayakan masyarakat untuk mewujudkan keluarga yang bertanggung jawab.</li>
-          <li>Membangun gerakan remaja yang inklusif.</li>
-          <li>Memberikan Pelayanan Kesehatan Seksual Dan Reproduksi Secara Komprehensif, Profesional Dan Inklusif.</li>
-          <li>Mempengaruhi Dan Menguatkan Para Pengambil Kebijakan Untuk Menghormati, Melindungi, Dan Memenuhi HKSR.</li>
-          <li>Mengembangkan Organisasi yang professional untuk mencapai kemandirian dan keberlanjutan.</li>
-        </ul>
-      </div>
-    </div>
-  </section>
     <section id="program">
-        <h2 class="section-title">Program</h2>
+        <h2 class="section-title" style="text-align: center; display: flex; align-items: center; justify-content: center; gap: 20px;">
+            <span style="flex: 1; height: 2px; background-color: var(--primary);"></span>
+            <span>Program</span>
+            <span style="flex: 1; height: 2px; background-color: var(--primary);"></span>
+        </h2>
         <div class="program-list">
             <div class="program-item">
                 <div class="photo-placeholder bordered-photo"></div>
@@ -569,54 +653,55 @@
         </div>
     </section>
     <section id="event">
-        <h2 class="section-title">Event</h2>
+<h2 class="section-title" style="text-align: center; border-bottom: 2px solid var(--primary); padding: 0 10px;">Event</h2>
         <div class="event-grid-horizontal" style="display: flex; flex-direction: row; gap: 2rem; justify-content: center; flex-wrap: wrap;">
             <div class="event-item-horizontal" style="background: white; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); padding: 2rem; width: 100%; max-width: 300px; text-align: center; flex: 1 1 300px;">
-                <div class="event-photo-horizontal" style="width: 150px; height: 150px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 10px; margin: 0 auto 1rem; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.2rem; font-weight: bold;">Event 1</div>
+<img src="https://via.placeholder.com/150" alt="Event 1" class="event-photo-horizontal" style="border-radius: 10px; margin: 0 auto 1rem; display: block; border: 2px solid var(--primary); padding: 5px;"/>
                 <h3 style="color: var(--primary); margin-bottom: 0.5rem; font-size: 1.1rem;">Workshop Kesehatan Reproduksi</h3>
                 <p style="color: #666; line-height: 1.5; font-size: 0.9rem;">Workshop edukatif tentang kesehatan reproduksi untuk remaja dan dewasa dengan pendekatan yang informatif dan interaktif.</p>
             </div>
             <div class="event-item-horizontal" style="background: white; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); padding: 2rem; width: 100%; max-width: 300px; text-align: center; flex: 1 1 300px;">
-                <div class="event-photo-horizontal" style="width: 150px; height: 150px; background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); border-radius: 10px; margin: 0 auto 1rem; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.2rem; font-weight: bold;">Event 2</div>
+<img src="https://via.placeholder.com/150" alt="Event 2" class="event-photo-horizontal" style="border-radius: 10px; margin: 0 auto 1rem; display: block; border: 2px solid var(--primary); padding: 5px;"/>
                 <h3 style="color: var(--primary); margin-bottom: 0.5rem; font-size: 1.1rem;">Seminar Pemberdayaan Remaja</h3>
                 <p style="color: #666; line-height: 1.5; font-size: 0.9rem;">Seminar yang fokus pada pemberdayaan remaja melalui edukasi kesehatan reproduksi dan pengambilan keputusan yang bertanggung jawab.</p>
             </div>
             <div class="event-item-horizontal" style="background: white; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); padding: 2rem; width: 100%; max-width: 300px; text-align: center; flex: 1 1 300px;">
-                <div class="event-photo-horizontal" style="width: 150px; height: 150px; background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); border-radius: 10px; margin: 0 auto 1rem; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.2rem; font-weight: bold;">Event 3</div>
+<img src="https://via.placeholder.com/150" alt="Event 3" class="event-photo-horizontal" style="border-radius: 10px; margin: 0 auto 1rem; display: block; border: 2px solid var(--primary); padding: 5px;"/>
                 <h3 style="color: var(--primary); margin-bottom: 0.5rem; font-size: 1.1rem;">Pelatihan Konseling</h3>
                 <p style="color: #666; line-height: 1.5; font-size: 0.9rem;">Pelatihan intensif untuk konselor kesehatan reproduksi dengan pendekatan yang profesional dan berbasis bukti.</p>
             </div>
         </div>
     </section>
     <section id="contact">
-        <h2 class="section-title">Contact</h2>
+        <h2 class="section-title" style="text-align: center; display: flex; align-items: center; justify-content: center; gap: 20px;">
+            <span style="flex: 1; height: 2px; background-color: var(--primary);"></span>
+            <span>Contact</span>
+            <span style="flex: 1; height: 2px; background-color: var(--primary);"></span>
+        </h2>
         <div class="contact-info">
             <div class="contact-row">
                 <div class="contact-label">Alamat</div>
-                <div class="contact-value">Jalan Abdi Negara I, Gulak Galik Bandar Lampung<br>35214, Lampung</div>
+                <div class="contact-value">Jalan Abdi Negara I, Gulak Galik, Teluk Betung, Bandar Lampung<br>35224</div>
             </div>
             <div class="contact-row">
                 <div class="contact-label">Nomor Telepon</div>
-                <div class="contact-value">0721-487483</div>
+                <div class="contact-value">0822-9966-4405</div>
             </div>
         </div>
-        <div class="contact-socials">
-            <div class="social-circle">
-                <img src="icons/tiktok.svg" alt="TikTok" />
-                <span>@pkbilaampung</span>
-            </div>
-            <div class="social-circle">
-                <img src="icons/facebook.svg" alt="Facebook" />
-                <span>@pkbilaampung</span>
-            </div>
-            <div class="social-circle">
-                <img src="icons/instagram.svg" alt="Instagram" />
-                <span>@pkbilaampung</span>
-            </div>
-            <div class="social-circle">
-                <img src="icons/x.svg" alt="X" />
-                <span>@pkbilaampung</span>
-            </div>
+<div class="contact-socials" style="display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;">
+    <a href="https://tiktok.com/@pkbilaampung" target="_blank" class="social-circle" style="border: none;">
+        <span>@pkbilaampung</span>
+    </a>
+    <a href="https://facebook.com/pkbilaampung" target="_blank" class="social-circle" style="border: none;">
+        <span>@pkbilaampung</span>
+    </a>
+    <a href="https://instagram.com/@pkbilaampung" target="_blank" class="social-circle" style="border: none;">
+        <span>@pkbilaampung</span>
+    </a>
+    <a href="https://twitter.com/pkbilaampung" target="_blank" class="social-circle" style="border: none;">
+        <span>@pkbilaampung</span>
+    </a>
+</div>
         </div>
     </section>
 </div>
@@ -684,5 +769,7 @@
     }
   });
 </script>
+
+<script src="script.js"></script>
 </body>
 </html>

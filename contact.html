@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="UTF-8" />
@@ -246,6 +246,62 @@
     font-size: 13px;
     color: #777;
   }
+  /* Scroll Animations */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  
+  .fade-in-left {
+    opacity: 0;
+    transform: translateX(-30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  
+  .fade-in-left.visible {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  
+  .fade-in-right {
+    opacity: 0;
+    transform: translateX(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  
+  .fade-in-right.visible {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  
+  .fade-in-up {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  
+  .fade-in-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  
+  .fade-in-scale {
+    opacity: 0;
+    transform: scale(0.9);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  
+  .fade-in-scale.visible {
+    opacity: 1;
+    transform: scale(1);
+  }
+
   /* Responsive */
   @media (max-width: 768px) {
     header.nav {
@@ -348,6 +404,29 @@
   <section id="contact">
     <h2 class="section-title">Hubungi Kami</h2>
     
+    <div class="contact-form">
+      <h3 style="color: var(--primary); margin-bottom: 1rem;">Kirim Pesan</h3>
+      <form>
+        <div class="form-group">
+          <label for="name">Nama Lengkap</label>
+          <input type="text" id="name" name="name" required>
+        </div>
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" required>
+        </div>
+        <div class="form-group">
+          <label for="subject">Subjek</label>
+          <input type="text" id="subject" name="subject" required>
+        </div>
+        <div class="form-group">
+          <label for="message">Pesan</label>
+          <textarea id="message" name="message" required></textarea>
+        </div>
+        <button type="submit" class="submit-btn">Kirim Pesan</button>
+      </form>
+    </div>
+
     <div class="contact-section">
       <div class="contact-info">
         <div class="contact-row">
@@ -386,34 +465,27 @@
         </div>
       </div>
     </div>
-
-    <div class="contact-form">
-      <h3 style="color: var(--primary); margin-bottom: 1rem;">Kirim Pesan</h3>
-      <form>
-        <div class="form-group">
-          <label for="name">Nama Lengkap</label>
-          <input type="text" id="name" name="name" required>
-        </div>
-        <div class="form-group">
-          <label for="email">Email</label>
-          <input type="email" id="email" name="email" required>
-        </div>
-        <div class="form-group">
-          <label for="subject">Subjek</label>
-          <input type="text" id="subject" name="subject" required>
-        </div>
-        <div class="form-group">
-          <label for="message">Pesan</label>
-          <textarea id="message" name="message" required></textarea>
-        </div>
-        <button type="submit" class="submit-btn">Kirim Pesan</button>
-      </form>
-    </div>
   </section>
 </div>
 
-<footer>
-  &copy; PKBI Daerah Lampung — Profile interaktif.
+<footer style="background-color: var(--primary); color: white; padding: 20px;">
+  <div>
+    <h4>Contact Info</h4>
+    <p>Jl. Abdi Negara I, Gulak Galik Bandar Lampung<br>35214, Lampung</p>
+    <p>Phone: 0721-487483</p>
+    <p>Email: info@pkbilampung.org</p>
+  </div>
+  <div>
+    <h4>Quick Links</h4>
+    <ul>
+      <li><a href="index.html" style="color: white;">Home</a></li>
+      <li><a href="sejarah.html" style="color: white;">Sejarah</a></li>
+      <li><a href="program.html" style="color: white;">Program</a></li>
+      <li><a href="event.html" style="color: white;">Event</a></li>
+      <li><a href="contact.html" style="color: white;">Contact</a></li>
+    </ul>
+  </div>
+  <p>&copy; PKBI Daerah Lampung — Profile interaktif.</p>
 </footer>
 
 <script>
